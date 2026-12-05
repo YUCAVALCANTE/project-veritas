@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "veritas-evidence"
+version = "0.0.1"
+description = "Infraestrutura aberta para rastrear como retratações e correções se propagam pela literatura científica (em concepção)."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+authors = [{name = "Yury Cavalcante"}]
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5"]
+# Previstas: duckdb, polars, pyarrow, scipy, networkx, lxml, scikit-learn, torch, transformers, rank-bm25, faiss-cpu, fastapi, pydantic, mlflow, hypothesis
+
+[project.urls]
+Homepage = "https://yucavalcante.com/project-veritas/"
+Repository = "https://github.com/YUCAVALCANTE/project-veritas"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 130
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

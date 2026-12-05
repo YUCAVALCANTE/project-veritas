@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Veritas · Yury Cavalcante</title>
+<meta name="description" content="Infraestrutura aberta para rastrear como retratações e correções se propagam pela literatura científica, com grafos temporais, NLP e RAG verificável. Projeto open source em planejamento, início em janeiro de 2028.">
+<meta property="og:title" content="Project Veritas">
+<meta property="og:description" content="Grafos temporais, NLP de citações e RAG verificável para acompanhar retratações na literatura científica.">
+<meta property="og:image" content="https://yucavalcante.com/project-veritas/figuras/capa.png">
+<style>
+:root {
+  --bg: #f2f2f7; --panel: #fff; --text: #1c1c1e; --muted: #6e6e73; --line: rgba(60, 60, 67, .14); --fill: rgba(120, 120, 128, .12);
+  --navy: #14273e; --azul: #31688c; --teal: #087f82; --laranja: #e8954a; --accent: #007aff;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #000; --panel: #1c1c1e; --text: #f5f5f7; --muted: #98989d; --line: rgba(84, 84, 88, .55); --fill: rgba(120, 120, 128, .24); --navy: #5b8db8; --azul: #64a6d1; --teal: #2fb5b0; --accent: #0a84ff; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px 64px; display: flex; flex-direction: column; gap: 28px; }
+.nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-block: 12px; font-size: .9375rem; }
+.nav nav { display: flex; gap: 18px; flex-wrap: wrap; }
+.nav a { min-height: 44px; display: inline-flex; align-items: center; }
+.capa { border-radius: 20px; overflow: hidden; background: #14273e; }
+.capa img { display: block; width: 100%; height: auto; }
+.pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.pill { font-size: .8125rem; font-weight: 600; padding: 4px 12px; border-radius: 999px; background: var(--fill); color: var(--text); }
+.pill.roxo { background: rgba(88, 86, 214, .14); color: #5856d6; }
+.pill.azul { background: rgba(0, 122, 255, .12); color: var(--accent); }
+.pill.verde { background: rgba(52, 199, 89, .15); color: #248a3d; }
+@media (prefers-color-scheme: dark) { .pill.roxo { color: #7d7aff; } .pill.verde { color: #30d158; } }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1.04; letter-spacing: -.025em; margin: 0; }
+h1 small { display: block; font-size: .42em; font-weight: 600; color: var(--muted); letter-spacing: -.005em; margin-top: 8px; }
+h2 { font-family: var(--display); font-size: clamp(1.5rem, 3.4vw, 2rem); letter-spacing: -.015em; margin: 0; line-height: 1.15; }
+h3 { margin: 0; font-size: 1.0625rem; }
+p { margin: 0; }
+.lede { font-size: 1.1875rem; color: var(--muted); text-wrap: pretty; }
+.lede b { color: var(--text); font-weight: 600; }
+.hero { display: flex; flex-direction: column; gap: 14px; }
+.acoes { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; padding: 0 18px; border-radius: 999px; font-weight: 600; font-size: .9375rem; background: var(--fill); color: var(--accent); }
+.btn.primary { background: var(--accent); color: #fff; }
+.btn:hover { text-decoration: none; filter: brightness(1.05); }
+.aviso { background: var(--panel); border-radius: 16px; padding: 14px 18px; font-size: .9375rem; color: var(--muted); border-left: 4px solid #5856d6; }
+.aviso b { color: var(--text); }
+section { display: flex; flex-direction: column; gap: 14px; }
+.sec-sub { color: var(--muted); text-wrap: pretty; }
+.card { background: var(--panel); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+.grid.dois { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; }
+.tile { background: var(--panel); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 2px; }
+.tile b { font-family: var(--display); font-size: 2rem; letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.tile span { color: var(--muted); font-size: .875rem; }
+.motor .sigla { font-family: var(--display); font-weight: 700; font-size: 1.5rem; letter-spacing: -.01em; color: var(--teal); }
+.motor .nome { font-size: .8125rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.motor p { color: var(--muted); font-size: .9375rem; }
+.motor code, .formula { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .875rem; background: var(--fill); padding: 2px 6px; border-radius: 6px; color: var(--text); }
+.formula { display: block; padding: 12px 14px; font-size: .9375rem; overflow-x: auto; white-space: nowrap; }
+figure { margin: 0; }
+.fig { background: #fff; border-radius: 16px; padding: 12px; }
+.fig img { display: block; width: 100%; height: auto; }
+figcaption { font-size: .8125rem; color: var(--muted); margin-top: 6px; }
+/* roadmap */
+.gantt { background: var(--panel); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 8px; overflow-x: auto; }
+.g-linha { display: grid; grid-template-columns: 190px 1fr; gap: 12px; align-items: center; min-width: 620px; }
+.g-trilho { position: relative; height: 28px; display: grid; grid-template-columns: repeat(12, 1fr); }
+.g-trilho::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 calc(100% / 12 - 1px), var(--line) calc(100% / 12 - 1px) calc(100% / 12)); }
+.g-barra { position: relative; border-radius: 7px; height: 100%; display: flex; align-items: center; padding: 0 8px; color: #fff; font-size: .75rem; font-weight: 600; white-space: nowrap; overflow: hidden; }
+.g-nome b { display: block; font-size: .9375rem; }
+.g-nome span { font-size: .75rem; color: var(--muted); }
+.g-meses { display: grid; grid-template-columns: 190px 1fr; gap: 12px; min-width: 620px; font-size: .75rem; color: var(--muted); }
+.g-meses div { display: grid; grid-template-columns: repeat(12, 1fr); text-align: center; }
+.c1 { background: #14273e; } .c2 { background: #31688c; } .c3 { background: #087f82; }
+@media (prefers-color-scheme: dark) { .c1 { background: #3a6a9a; } }
+table { width: 100%; border-collapse: collapse; font-size: .9375rem; }
+th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: .8125rem; color: var(--muted); font-weight: 600; }
+td:first-child { font-weight: 600; white-space: nowrap; }
+.tabela { background: var(--panel); border-radius: 16px; padding: 6px 12px; overflow-x: auto; }
+.principios { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+.principios li::marker { color: var(--teal); font-weight: 700; }
+footer { color: var(--muted); font-size: .875rem; border-top: 1px solid var(--line); padding-top: 18px; display: flex; gap: 16px; flex-wrap: wrap; justify-content: space-between; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="nav">
+    <a href="https://yucavalcante.com/">← yucavalcante.com</a>
+    <nav aria-label="Seções">
+      <a href="#problema">Problema</a>
+      <a href="#motores">Motores</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="https://github.com/YUCAVALCANTE/project-veritas">GitHub</a>
+    </nav>
+  </header>
+
+  <div class="capa"><img src="figuras/capa.png" alt="Grafo de evidências: um evento editorial, as citações que dependem dele, contextos, evidências e revisão" width="1582" height="678"></div>
+
+  <header class="hero">
+    <div class="pills"><span class="pill roxo">Open source · em planejamento</span><span class="pill azul">Início jan/2028</span><span class="pill verde">v1.0 prevista para dez/2028</span></div>
+    <h1>Project Veritas<small>Open Scientific Knowledge Integrity Engine</small></h1>
+    <p class="lede">Uma infraestrutura aberta para <b>rastrear como retratações e correções se propagam</b> pela literatura científica e <b>priorizar o que merece revisão</b>, combinando <b>grafos temporais</b>, <b>NLP de citações</b> e <b>RAG verificável</b>, em que toda afirmação aponta para um trecho real.</p>
+    <div class="acoes">
+      <a class="btn primary" href="https://github.com/YUCAVALCANTE/project-veritas">Acompanhar no GitHub</a>
+      <a class="btn" href="https://github.com/YUCAVALCANTE/project-veritas/blob/main/ROADMAP.md">Roadmap completo</a>
+      <a class="btn" href="https://github.com/YUCAVALCANTE/project-veritas/raw/main/research/proposta/Project_Veritas_v0.1.docx">Proposta técnica (v0.1)</a>
+    </div>
+  </header>
+
+  <p class="aviso"><b>Status: proposta de pesquisa.</b> Esta página descreve o que vai ser construído e quando. Ainda não há implementação nem resultado experimental; os números abaixo vêm de estudos publicados, não do Veritas.</p>
+
+  <section id="problema" aria-labelledby="t-problema">
+    <h2 id="t-problema">Um artigo retratado continua sendo citado</h2>
+    <p class="sec-sub">Retratar um artigo não apaga as citações a ele. Outros trabalhos, revisões e, cada vez mais, sistemas de IA que respondem com base na literatura podem continuar a usá-lo como se nada tivesse mudado. Num estudo com artigos biomédicos retratados:</p>
+    <div class="tiles">
+      <div class="tile"><b>7.813</b><span>artigos retratados no PubMed analisados</span></div>
+      <div class="tile"><b>13.252</b><span>contextos de citação escritos depois da retratação</span></div>
+      <div class="tile"><b>5,4%</b><span>desses contextos mencionavam a retratação</span></div>
+      <div class="tile"><b>6.327</b><span>citações pós-retratação em outro estudo, só de biomarcadores microRNA</span></div>
+    </div>
+    <figure class="fig"><img src="figuras/reconhecimento-retratacao.png" alt="722 de 13.252 contextos posteriores à retratação reconheceram a retratação, 5,4%; 12.530 não, 94,6%" width="1434" height="363"></figure>
+    <figcaption>Hsiao e Schneider (2022), Quantitative Science Studies: biomedicina, dados até 2020. JAMA Network Open (2024) para microRNA.</figcaption>
+    <p class="sec-sub">Mas nem toda citação a um artigo retratado é um problema: ela pode ser histórica, crítica ou sobre um método que não foi afetado. O desafio é separar <b>menção</b> de <b>dependência</b> e mostrar ao revisor humano onde olhar primeiro.</p>
+  </section>
+
+  <section aria-labelledby="t-pergunta">
+    <h2 id="t-pergunta">A pergunta</h2>
+    <div class="card">
+      <p>Em que medida uma arquitetura aberta de grafos temporais, processamento de linguagem e recuperação verificável consegue <b>identificar e priorizar dependências científicas que merecem revisão</b> depois de mudanças editoriais, com dados reais e rastreáveis?</p>
+      <p class="sec-sub">Princípio central: sinalizar que algo merece revisão não é afirmar fraude, culpa ou que uma conclusão é falsa. O Veritas prioriza contextos, nunca pessoas, e não emite selo de verdade científica.</p>
+    </div>
+  </section>
+
+  <section id="motores" aria-labelledby="t-motores">
+    <h2 id="t-motores">Quatro motores, uma plataforma</h2>
+    <div class="grid dois">
+      <div class="card motor"><span class="sigla">TEG</span><span class="nome">Temporal Evidence Graph</span><p>Grafo de obras, versões, eventos editoriais e contextos, consultável por data. O status de um artigo é um histórico de eventos, não um campo verdadeiro ou falso.</p></div>
+      <div class="card motor"><span class="sigla">SCA</span><span class="nome">Semantic Citation Analysis</span><p>Lê cada citação no texto (XML JATS) e classifica a intenção, se a retratação foi reconhecida e se o resultado citado sustenta a conclusão, com abstenção quando não há confiança.</p></div>
+      <div class="card motor"><span class="sigla">EPE</span><span class="nome">Editorial Propagation Engine</span><p>Transforma uma retratação numa fila de revisão auditável: <code>S(c) = w<sub>d</sub>·d + w<sub>a</sub>·a + w<sub>t</sub>·t + w<sub>e</sub>·e</code>, com as razões de cada prioridade visíveis.</p></div>
+      <div class="card motor"><span class="sigla">V-RAG</span><span class="nome">Verifiable GraphRAG</span><p>Busca híbrida (BM25, vetores e grafo) com política editorial. Toda afirmação aponta para um trecho existente; artigo retratado nunca aparece em silêncio como evidência atual.</p></div>
+    </div>
+    <figure class="fig"><img src="figuras/arquitetura.png" alt="Arquitetura: Retraction Watch/Crossref, OpenAlex/OpenCitations e Europe PMC alimentam conectores, lakehouse e o grafo temporal de evidências; dele saem NLP de citações, motor de impacto e índice híbrido; tudo passa por verificação e chega a SDK/CLI, API/MCP e Research Workbench" width="1574" height="972"></figure>
+    <figcaption>Arquitetura lógica proposta.</figcaption>
+  </section>
+
+  <section aria-labelledby="t-rag">
+    <h2 id="t-rag">RAG que mostra a fonte e sabe dizer "não sei"</h2>
+    <p class="sec-sub">A camada de IA generativa não decide nada sozinha. A pergunta chega com uma data de referência; a busca junta resultados por <i>Reciprocal Rank Fusion</i>; o status editorial de cada fonte é conferido antes e depois da geração; e a resposta sai em JSON, com cada afirmação ligada a um trecho real. Sem evidência suficiente, o sistema se abstém.</p>
+    <span class="formula">RRF(d) = Σ 1 / (K + rank_i(d))</span>
+    <figure class="fig"><img src="figuras/v-rag.png" alt="Fluxo do V-RAG: pergunta e data, BM25/vetorial e travessia de grafo, fusão com filtro temporal, pacote de evidências com status editorial, síntese estruturada pela LLM e verificador de afirmações com abstenção" width="1574" height="837"></figure>
+  </section>
+
+  <section id="roadmap" aria-labelledby="t-roadmap">
+    <h2 id="t-roadmap">Roadmap 2028</h2>
+    <p class="sec-sub">Desenvolvimento individual em tempo parcial, depois da v1.0 do <a href="https://yucavalcante.com/project-daedalus/">Project Daedalus</a>. Cada release só fecha quando cumpre o seu critério de aceite; as etapas se sobrepõem.</p>
+    <div class="gantt" role="table" aria-label="Cronograma das releases em 2028">
+      <div class="g-meses" aria-hidden="true"><span></span><div><span>jan</span><span>fev</span><span>mar</span><span>abr</span><span>mai</span><span>jun</span><span>jul</span><span>ago</span><span>set</span><span>out</span><span>nov</span><span>dez</span></div></div>
+      <div class="g-linha" role="row"><div class="g-nome" role="cell"><b>v0.1 Foundation</b><span>protocolo, licenças, amostra</span></div><div class="g-trilho" role="cell"><div class="g-barra c1" style="grid-column:1/3">jan–fev</div></div></div>
+      <div class="g-linha" role="row"><div class="g-nome" role="cell"><b>v0.2 Data Engine</b><span>ingestão e identidade</span></div><div class="g-trilho" role="cell"><div class="g-barra c2" style="grid-column:1/4">jan–mar</div></div></div>
+      <div class="g-linha" role="row"><div class="g-nome" role="cell"><b>v0.3 Temporal Graph</b><span>grafo e status por data</span></div><div class="g-trilho" role="cell"><div class="g-barra c3" style="grid-column:3/6">mar–mai</div></div></div>
+      <div class="g-linha" role="row"><div class="g-nome" role="cell"><b>v0.4 Citation Intelligence</b><span>NLP e corpus anotado</span></div><div class="g-trilho" role="cell"><div class="g-barra c1" style="grid-column:4/8">abr–jul</div></div></div>
+      <div class="g-linha" role="row"><div class="g-nome" role="cell"><b>v0.5 Review Engine</b><span>fila de revisão</span></div><div class="g-trilho" role="cell"><div class="g-barra c2" style="grid-column:6/9">jun–ago</div></div></div>
+      <div class="g-linha" role="row"><div class="g-nome" role="cell"><b>v0.6 Verified Retrieval</b><span>RAG verificável</span></div><div class="g-trilho" role="cell"><div class="g-barra c3" style="grid-column:7/10">jul–set</div></div></div>
+      <div class="g-linha" role="row"><div class="g-nome" role="cell"><b>v0.7 Developer Platform</b><span>CLI, API, SDK, MCP</span></div><div class="g-trilho" role="cell"><div class="g-barra c1" style="grid-column:10/12">out–nov</div></div></div>
+      <div class="g-linha" role="row"><div class="g-nome" role="cell"><b>v0.8 Workbench</b><span>interface de revisão</span></div><div class="g-trilho" role="cell"><div class="g-barra c2" style="grid-column:11/13">nov–dez</div></div></div>
+      <div class="g-linha" role="row"><div class="g-nome" role="cell"><b>v1.0 Research Release</b><span>experimentos e relatório</span></div><div class="g-trilho" role="cell"><div class="g-barra c3" style="grid-column:12/13">dez</div></div></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-sprint">
+    <h2 id="t-sprint">Primeira entrega: Research Sprint 01 (jan–fev 2028)</h2>
+    <div class="card">
+      <p><b>Qual a cobertura de identificação e classificação temporal das citações diretas a artigos biomédicos retratados, e quanto texto autorizado existe para revisão?</b></p>
+      <p class="sec-sub">Até 500 retratações do Retraction Watch, com identificadores resolvidos, citantes recuperados no OpenAlex, classificação pré/pós-retratação por intervalos de data e inventário de texto integral com licença. Sem NLP e sem RAG ainda: primeiro o grafo precisa ser confiável.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-principios">
+    <h2 id="t-principios">Como vai ser feito</h2>
+    <div class="grid dois">
+      <div class="card"><h3>Dados reais, abertos e licenciados</h3><p class="sec-sub">Retraction Watch, Crossref, OpenAlex, OpenCitations e Europe PMC. Cada arquivo com fonte, data, hash e licença; textos só por canais oficiais, sem contornar paywall.</p></div>
+      <div class="card"><h3>Tempo é parte do dado</h3><p class="sec-sub">Datas com precisão anual viram intervalos; sobreposição é "indeterminado". Treino até 2022, validação 2023 e teste 2024–2025, sem misturar obras da mesma família.</p></div>
+      <div class="card"><h3>Humano no centro</h3><p class="sec-sub">Corpus anotado por dois avaliadores com adjudicação. Modelos calibrados priorizam a revisão, com abstenção; nenhum veredito automático.</p></div>
+      <div class="card"><h3>Contextos, não pessoas</h3><p class="sec-sub">Sem ranking de autores, instituições ou periódicos. Linguagem neutra, contestação e correção de vínculos; nada de recomendação clínica.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-stack">
+    <h2 id="t-stack">Stack prevista</h2>
+    <div class="pills">
+      <span class="pill">Python</span><span class="pill">DuckDB</span><span class="pill">Polars</span><span class="pill">Parquet</span><span class="pill">SciPy (CSR/CSC)</span><span class="pill">NetworkX</span><span class="pill">lxml</span><span class="pill">scikit-learn</span><span class="pill">PyTorch</span><span class="pill">Transformers</span><span class="pill">SciBERT / PubMedBERT</span><span class="pill">BM25</span><span class="pill">FAISS</span><span class="pill">FastAPI</span><span class="pill">Pydantic</span><span class="pill">MLflow</span><span class="pill">Hypothesis</span><span class="pill">React</span><span class="pill">Cytoscape.js</span><span class="pill">MCP</span><span class="pill">Docker</span>
+    </div>
+  </section>
+
+  <footer>
+    <span>Project Veritas · Apache 2.0 · Yury Cavalcante</span>
+    <span><a href="https://yucavalcante.com/">yucavalcante.com</a> · <a href="https://github.com/YUCAVALCANTE/project-veritas">GitHub</a> · <a href="https://www.linkedin.com/in/yucavalcante/">LinkedIn</a></span>
+  </footer>
+</div>
+</body>
+</html>

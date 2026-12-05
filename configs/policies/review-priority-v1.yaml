@@ -1,0 +1,4 @@
+# Política de priorização candidata (EPE). Pesos não negativos que somam 1; calibrados na validação.
+pesos: {dependencia: 0.4, sem_reconhecimento: 0.3, temporal: 0.15, evidencia: 0.15}
+profundidade_maxima: 1        # segundo salto só em modo exploratório
+sem_texto: fila_de_incerteza  # nunca pontuação artificial

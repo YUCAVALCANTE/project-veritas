@@ -1,0 +1,10 @@
+# Fonte de eventos do MVP. Preenchido na v0.1/v0.2.
+fonte: retraction_watch
+url: https://gitlab.com/crossref/retraction-watch-data
+licenca: CC0 (conforme Crossref)
+coorte:
+  dominio: biomedicina (PubMed), inglês
+  eventos: 2015..2022
+  citantes_ate: 2025
+  amostra_viabilidade: 500   # estratificada por ano, com seed e manifesto
+manifesto: data/manifests/retraction_watch/{commit}.json
