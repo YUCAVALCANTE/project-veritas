@@ -1,21 +1,21 @@
 # Roadmap
 
-Plano de desenvolvimento individual em tempo parcial, de **janeiro a dezembro de 2028**, depois da v1.0 do Project Daedalus
-(dez/2027). Os prazos são estimativas, não promessa: dependem de licenças, capacidade de anotação e dos resultados anteriores.
+Plano de desenvolvimento individual em tempo parcial, de **julho a dezembro de 2027**, depois da v1.0 do Project Daedalus
+(jun/2027). Os prazos são estimativas, não promessa: dependem de licenças, capacidade de anotação e dos resultados anteriores.
 Mudanças de pergunta, dados, divisão, métricas ou arquitetura são registradas em ADR/RFC antes do teste final.
 
 <p align="center"><img src="docs/figuras/roadmap.png" alt="Cronograma de 12 meses" width="85%"></p>
 
 | Mês do projeto | Calendário |
 |---|---|
-| 1–2 | jan – fev 2028 |
-| 3–5 | mar – mai 2028 |
-| 6–9 | jun – set 2028 |
-| 10–12 | out – dez 2028 |
+| 1 | jul 2027 |
+| 2–3 | ago – set 2027 |
+| 3–5 | set – nov 2027 |
+| 5–6 | nov – dez 2027 |
 
 ## Releases
 
-### v0.1 Foundation · jan – fev 2028
+### v0.1 Foundation · jul 2027
 
 **Critério de aceite:** Protocolo, licenças, fontes e amostra real.
 
@@ -24,7 +24,7 @@ Mudanças de pergunta, dados, divisão, métricas ou arquitetura são registrada
 - [ ] Amostra de viabilidade: até 500 retratações com manifesto, hash e seed
 - [ ] Matriz de evidências da literatura
 
-### v0.2 Data Engine · jan – mar 2028
+### v0.2 Data Engine · jul – ago 2027
 
 **Critério de aceite:** Modelo canônico, ingestão e identidade.
 
@@ -33,7 +33,7 @@ Mudanças de pergunta, dados, divisão, métricas ou arquitetura são registrada
 - [ ] Resolução DOI/PMID/PMCID em camadas, com aliases e quarentena
 - [ ] Fusões reversíveis com evidência registrada
 
-### v0.3 Temporal Graph · mar – mai 2028
+### v0.3 Temporal Graph · ago – set 2027
 
 **Critério de aceite:** TEG e consulta de relações e status.
 
@@ -42,7 +42,7 @@ Mudanças de pergunta, dados, divisão, métricas ou arquitetura são registrada
 - [ ] Classificação pré/pós-retratação por intervalos de data
 - [ ] Testes de propriedade: idempotência, deduplicação, travessia limitada
 
-### v0.4 Citation Intelligence · abr – jul 2028
+### v0.4 Citation Intelligence · ago – out 2027
 
 **Critério de aceite:** SCA, corpus anotado e baselines.
 
@@ -51,7 +51,7 @@ Mudanças de pergunta, dados, divisão, métricas ou arquitetura são registrada
 - [ ] Baselines B0–B3 (regra, TF-IDF, encoder científico, multitarefa)
 - [ ] Calibração e curva risco-cobertura
 
-### v0.5 Review Engine · jun – ago 2028
+### v0.5 Review Engine · set – out 2027
 
 **Critério de aceite:** EPE, ranking e validação humana.
 
@@ -60,7 +60,7 @@ Mudanças de pergunta, dados, divisão, métricas ou arquitetura são registrada
 - [ ] Precision@K e nDCG com revisores
 - [ ] Contestação e histórico de decisões
 
-### v0.6 Verified Retrieval · jul – set 2028
+### v0.6 Verified Retrieval · out – nov 2027
 
 **Critério de aceite:** V-RAG, política editorial e benchmark.
 
@@ -69,7 +69,7 @@ Mudanças de pergunta, dados, divisão, métricas ou arquitetura são registrada
 - [ ] Saída JSON com evidence_ids verificados e abstenção
 - [ ] Benchmark E09: RAG padrão × V-RAG
 
-### v0.7 Developer Platform · out – nov 2028
+### v0.7 Developer Platform · nov – dez 2027
 
 **Critério de aceite:** CLI, API e SDK.
 
@@ -77,7 +77,7 @@ Mudanças de pergunta, dados, divisão, métricas ou arquitetura são registrada
 - [ ] API FastAPI versionada (OpenAPI)
 - [ ] Servidor MCP somente leitura
 
-### v0.8 Workbench · nov – dez 2028
+### v0.8 Workbench · dez 2027
 
 **Critério de aceite:** Interface de revisão.
 
@@ -85,7 +85,7 @@ Mudanças de pergunta, dados, divisão, métricas ou arquitetura são registrada
 - [ ] Tabela alternativa ao grafo, teclado e contraste
 - [ ] Registro de decisão com justificativa
 
-### v1.0 Research Release · dez 2028
+### v1.0 Research Release · dez 2027
 
 **Critério de aceite:** Experimentos, código e relatório.
 
@@ -93,7 +93,7 @@ Mudanças de pergunta, dados, divisão, métricas ou arquitetura são registrada
 - [ ] Relatório reproduzível e artigo
 - [ ] Release no PyPI e documentação
 
-## Research Sprint 01 (jan – fev 2028)
+## Research Sprint 01 (jul 2027)
 
 **Pergunta:** qual a cobertura de identificação e classificação temporal das citações diretas a uma coorte real de artigos
 biomédicos retratados, e quanto texto autorizado está disponível para revisão?

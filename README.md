@@ -7,14 +7,14 @@ Infraestrutura aberta para rastrear como retratações e correções se propagam
 
 <p align="center">
 <img alt="status" src="https://img.shields.io/badge/status-proposta%20de%20pesquisa-5856d6">
-<img alt="início" src="https://img.shields.io/badge/in%C3%ADcio-jan%2F2028-007aff">
-<img alt="v1.0" src="https://img.shields.io/badge/v1.0-dez%2F2028-34c759">
+<img alt="início" src="https://img.shields.io/badge/in%C3%ADcio-jul%2F2027-007aff">
+<img alt="v1.0" src="https://img.shields.io/badge/v1.0-dez%2F2027-34c759">
 <img alt="licença" src="https://img.shields.io/badge/licen%C3%A7a-Apache%202.0-8e8e93">
 </p>
 
 <p align="center"><a href="https://yucavalcante.com/project-veritas/"><b>Página do projeto</b></a> · <a href="ROADMAP.md">Roadmap</a> · <a href="ARCHITECTURE.md">Arquitetura</a> · <a href="research/proposta/Project_Veritas_v0.1.docx">Proposta técnica (v0.1)</a></p>
 
-> **Status: proposta de pesquisa (v0.1, dez/2026).** Este repositório guarda a concepção, a arquitetura e o plano. Ainda não há implementação, resultado experimental nem reivindicação de originalidade comprovada. O desenvolvimento começa em **janeiro de 2028**, depois da v1.0 do [Project Daedalus](https://github.com/YUCAVALCANTE/project-daedalus).
+> **Status: proposta de pesquisa (v0.1, dez/2026).** Este repositório guarda a concepção, a arquitetura e o plano. Ainda não há implementação, resultado experimental nem reivindicação de originalidade comprovada. O desenvolvimento começa em **julho de 2027**, depois da v1.0 do [Project Daedalus](https://github.com/YUCAVALCANTE/project-daedalus).
 
 ---
 
@@ -58,23 +58,23 @@ A matemática de cada motor está em [docs/mathematical_models/](docs/mathematic
 
 ## Roadmap e prazos
 
-Desenvolvimento individual em tempo parcial, de **janeiro a dezembro de 2028**. As etapas se sobrepõem e podem ser replanejadas; cada release só fecha quando cumpre o critério de aceite. O MVP de metadados e grafo já é útil antes do NLP e do RAG.
+Desenvolvimento individual em tempo parcial, de **julho a dezembro de 2027**. As etapas se sobrepõem e podem ser replanejadas; cada release só fecha quando cumpre o critério de aceite. O MVP de metadados e grafo já é útil antes do NLP e do RAG.
 
 | Período | Release | Critério de aceite |
 |---|---|---|
-| jan – fev 2028 | **v0.1 Foundation** | Protocolo, licenças, fontes e amostra real |
-| jan – mar 2028 | **v0.2 Data Engine** | Modelo canônico, ingestão e resolução de identidade |
-| mar – mai 2028 | **v0.3 Temporal Graph** | Grafo temporal e consulta de relações e status |
-| abr – jul 2028 | **v0.4 Citation Intelligence** | Classificação de contextos, corpus anotado e baselines |
-| jun – ago 2028 | **v0.5 Review Engine** | Fila de revisão, ranking e validação humana |
-| jul – set 2028 | **v0.6 Verified Retrieval** | V-RAG, política editorial e benchmark |
-| out – nov 2028 | **v0.7 Developer Platform** | CLI, API e SDK |
-| nov – dez 2028 | **v0.8 Workbench** | Interface de revisão |
-| dez 2028 | **v1.0 Research Release** | Experimentos, código e relatório |
+| jul 2027 | **v0.1 Foundation** | Protocolo, licenças, fontes e amostra real |
+| jul – ago 2027 | **v0.2 Data Engine** | Modelo canônico, ingestão e resolução de identidade |
+| ago – set 2027 | **v0.3 Temporal Graph** | Grafo temporal e consulta de relações e status |
+| ago – out 2027 | **v0.4 Citation Intelligence** | Classificação de contextos, corpus anotado e baselines |
+| set – out 2027 | **v0.5 Review Engine** | Fila de revisão, ranking e validação humana |
+| out – nov 2027 | **v0.6 Verified Retrieval** | V-RAG, política editorial e benchmark |
+| nov – dez 2027 | **v0.7 Developer Platform** | CLI, API e SDK |
+| dez 2027 | **v0.8 Workbench** | Interface de revisão |
+| dez 2027 | **v1.0 Research Release** | Experimentos, código e relatório |
 
 Detalhes, entregáveis e o primeiro sprint em [ROADMAP.md](ROADMAP.md). Cada release é um *milestone* no GitHub.
 
-### Primeira entrega (Research Sprint 01, jan–fev 2028)
+### Primeira entrega (Research Sprint 01, jul 2027)
 
 > Qual a cobertura de identificação e classificação temporal das citações diretas a uma coorte real de artigos biomédicos retratados, e quanto texto autorizado existe para revisão?
 
