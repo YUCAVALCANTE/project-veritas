@@ -32,37 +32,53 @@ const pouco = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Caso fictício: artigo de 2014, retratado em 2018, citado por seis trabalhos.
 const CITA = [
-  { ano: 2015, y: 0.21, tipo: 'antes' }, { ano: 2017, y: 0.77, tipo: 'antes' },
-  { ano: 2019, y: 0.22, tipo: 'reconhece' }, { ano: 2020, y: 0.75, tipo: 'usa' },
-  { ano: 2021, y: 0.36, tipo: 'reconhece' }, { ano: 2022, y: 0.62, tipo: 'semtexto' },
+  { ano: 2015, y: 0.21, tipo: 'antes', g: -4 }, { ano: 2017, y: 0.77, tipo: 'antes', g: 3 },
+  { ano: 2019, y: 0.24, tipo: 'reconhece', g: 2 }, { ano: 2020, y: 0.78, tipo: 'usa', g: -3 },
+  { ano: 2021, y: 0.42, tipo: 'reconhece', g: 4 }, { ano: 2022, y: 0.66, tipo: 'semtexto', g: -2 },
 ];
 const FALA = {
   antes: ['citou antes', 'cited before'], reconhece: ['reconhece a retratação', 'acknowledges it'],
   usa: ['usa o resultado', 'uses the result'], semtexto: ['sem texto aberto', 'no open text'],
 };
 const POR_EXTENSO = [[], ['Um trabalho o citou', 'One work has cited it'], ['Dois trabalhos o citaram', 'Two works have cited it']];
+// Folha de papel com as bordas rasgadas, sempre iguais para a mesma semente.
+function papel(w, h, semente) {
+  let n = semente * 9301 + 49297; const r = () => ((n = (n * 233280 + 49297) % 139968) / 139968 - 0.5) * 3.2;
+  const p = []; const k = 7;
+  for (let i = 0; i <= w; i += k) p.push([i - w / 2, -h / 2 + r() * 0.35]);
+  for (let i = 0; i <= h; i += k) p.push([w / 2 + r(), i - h / 2]);
+  for (let i = w; i >= 0; i -= k) p.push([i - w / 2, h / 2 + r()]);
+  for (let i = h; i >= 0; i -= k) p.push([-w / 2 + r() * 0.35, i - h / 2]);
+  return 'M' + p.map((q) => q.map((v) => v.toFixed(1)).join(' ')).join('L') + 'Z';
+}
+function folha(x, y, w, h, giro, cor, semente, dentro = '') {
+  const linhas = []; for (let l = -h / 2 + h * 0.3; l < h / 2 - 5; l += h * 0.13) linhas.push(`M${-w * 0.34} ${l}h${w * (0.45 + ((semente * 7 + linhas.length * 5) % 4) * 0.075)}`);
+  return `<g transform="translate(${x} ${y}) rotate(${giro})"><path d="${papel(w, h, semente)}" transform="translate(3 4)" fill="#0e1f63" opacity=".55"/><path d="${papel(w, h, semente)}" fill="${cor}"/><path d="M${-w * 0.34} ${-h / 2 + h * 0.16}h${w * 0.5}" stroke="#1b1815" stroke-width="${h * 0.055}"/><path d="${linhas.join('')}" stroke="#1b1815" stroke-width="1.4" opacity=".6"/>${dentro}</g>`;
+}
 // No celular o desenho é refeito numa caixa menor, para o texto não encolher junto.
 const estreito = matchMedia('(max-width:560px)');
 function desenhar() {
-  const m = estreito.matches, W = m ? 350 : 1100, H = m ? 318 : 430, x0 = m ? 24 : 60, passo = m ? 30.2 : 98;
-  const base = H - 38, r = m ? 9 : 13, X = (a) => x0 + (a - 2014) * passo;
+  const m = estreito.matches, W = m ? 350 : 1100, H = m ? 350 : 470, x0 = m ? 34 : 74, passo = m ? 29.2 : 96.6;
+  const base = H - 38, X = (a) => x0 + (a - 2014) * passo;
   $('#fio').setAttribute('viewBox', `0 0 ${W} ${H}`);
   const ano = +$('#ano').value; $('#ano-v').textContent = ano;
-  const v = CITA.filter((c) => c.ano <= ano), ret = ano >= 2018, ultimo = v[v.length - 1], meio = base * 0.535;
-  let s = `<path d="M${x0} ${base}H${X(2024)}" stroke="#f6ead3" stroke-width="1.5"/>`, rot = '';
-  for (let a = 2014; a <= 2024; a++) s += `<path d="M${X(a)} ${base}v${a === ano ? -14 : -7}" stroke="#f6ead3" stroke-width="1.5"/>` + (a % 2 === 0 ? `<text class="ano" x="${X(a)}" y="${H - 8}" text-anchor="middle" opacity="${a <= ano ? 1 : 0.72}">${a}</text>` : '');
-  if (ret) s += `<path d="M${X(2018)} ${m ? 30 : 54}V${base}" stroke="#f6ead3" stroke-width="2" stroke-dasharray="2 6"/><text x="${X(2018)}" y="${m ? 18 : 38}" text-anchor="middle">${L('retratação publicada', 'retraction published')}</text>`;
-  for (const c of v) {
-    const x = X(c.ano), y = c.y * base + (m ? 6 : 0), forte = c.tipo === 'usa', h = x0 + (x - x0) * 0.5;
-    s += `<path d="M${x0} ${meio}C${h} ${meio} ${h} ${y} ${x - r} ${y}" fill="none" stroke="${forte ? '#ffcf8a' : '#f6ead3'}" stroke-width="${forte ? 4 : 1.8}" ${c.tipo === 'semtexto' ? 'stroke-dasharray="3 7"' : ''} opacity="${forte ? 1 : 0.75}"/>`;
-    s += `<rect x="${x - r}" y="${y - r * 1.3}" width="${r * 2}" height="${r * 2.6}" fill="${forte ? '#ffcf8a' : c.tipo === 'reconhece' ? '#f6ead3' : '#792d38'}" stroke="${forte ? '#ffcf8a' : '#f6ead3'}" stroke-width="2"/>`;
+  const v = CITA.filter((c) => c.ano <= ano), ret = ano >= 2018, ultimo = v[v.length - 1], meio = base * 0.52;
+  const w = m ? 32 : 62, h = m ? 42 : 80, ow = m ? 58 : 118, oh = m ? 78 : 156;
+  let s = `<path d="M${X(2014)} ${base}H${X(2024)}" stroke="#fbf5e6" stroke-width="1.5"/>`, rot = '', fios = '';
+  for (let a = 2014; a <= 2024; a++) s += `<path d="M${X(a)} ${base}v${a === ano ? -14 : -7}" stroke="#fbf5e6" stroke-width="1.5"/>` + (a % 2 === 0 ? `<text class="ano" x="${X(a)}" y="${H - 8}" text-anchor="middle" opacity="${a <= ano ? 1 : 0.75}">${a}</text>` : '');
+  if (ret) s += `<path d="M${X(2018)} ${m ? 28 : 42}V${base}" stroke="#f0a626" stroke-width="2.5" stroke-dasharray="3 7"/><text x="${X(2018)}" y="${m ? 16 : 26}" text-anchor="middle">${L('retratação publicada', 'retraction published')}</text>`;
+  for (const [i, c] of v.entries()) {
+    const x = X(c.ano), y = (!m && c.tipo === 'semtexto' ? 0.59 : c.y) * base + (m ? 6 : 0), forte = c.tipo === 'usa', q = x0 + (x - x0) * 0.5;
+    fios += `<path d="M${x0 + ow * 0.3} ${meio}C${q} ${meio} ${q} ${y} ${x - w * 0.3} ${y}" fill="none" stroke="${forte ? '#ff6a4d' : '#fbf5e6'}" stroke-width="${forte ? 5 : 2}" ${c.tipo === 'semtexto' ? 'stroke-dasharray="3 7"' : ''}/>`;
+    const marca = c.tipo === 'reconhece' ? `<path d="M${-w * 0.2} ${h * 0.12}l${w * 0.16} ${h * 0.14}l${w * 0.34} ${-h * 0.34}" fill="none" stroke="#2448c7" stroke-width="${m ? 4 : 6}"/>` : c.tipo === 'semtexto' ? `<text class="ano" text-anchor="middle" y="${h * 0.3}" style="fill:#1b1815;font-size:${h * 0.62}px">?</text>` : forte ? `<path d="M${-w * 0.36} ${h * 0.02}h${w * 0.7}M${-w * 0.36} ${h * 0.16}h${w * 0.6}" stroke="#e5402a" stroke-width="${m ? 4 : 7}" opacity=".85"/>` : '';
+    rot += folha(x, y, w, h, c.g, forte ? '#f0a626' : '#f6eedd', i + 3, marca);
     const fala = L(...FALA[c.tipo]);
-    if (m) { if (c === ultimo || forte) rot += `<text x="${Math.min(Math.max(x, 44), 270)}" y="${forte ? y + 32 : y - 20}" text-anchor="middle">${fala}</text>`; }
-    else if (c.tipo !== 'antes' || !ret) rot += `<text x="${x + 22}" y="${y + 5}">${fala}</text>`;
+    if (m) { if (c === ultimo || forte) rot += `<text x="${Math.min(Math.max(x, 52), 262) + (forte ? 10 : 0)}" y="${forte || c.y > 0.7 || c.ano === 2021 ? y + h / 2 + 16 : y - h / 2 - 8}" text-anchor="middle">${fala}</text>`; }
+    else if (c.tipo !== 'antes' || !ret) rot += `<text x="${x + w / 2 + 10}" y="${y + 5}">${fala}</text>`;
   }
-  const pw = m ? 15 : 20, ph = m ? 20 : 26;
-  s += `<rect x="${x0 - pw}" y="${meio - ph}" width="${pw * 2}" height="${ph * 2}" fill="${ret ? '#291f1c' : '#f6ead3'}" stroke="#f6ead3" stroke-width="2"/>` + (ret ? `<path d="M${x0 - pw + 6} ${meio - ph + 6}L${x0 + pw - 6} ${meio + ph - 6}M${x0 + pw - 6} ${meio - ph + 6}L${x0 - pw + 6} ${meio + ph - 6}" stroke="#f6ead3" stroke-width="2.5"/>` : '');
-  $('#fio-g').innerHTML = s + rot;
+  const t1 = L('RETRATADO', 'RETRACTED'), cs = m ? 11.5 : 21, cw = cs * 6.9;
+  const car = ret ? `<g transform="rotate(-14)"><rect x="${-cw / 2}" y="${-cs * 0.9}" width="${cw}" height="${cs * 1.75}" fill="#f6eedd" fill-opacity=".72" stroke="#e5402a" stroke-width="${m ? 2 : 3.5}"/><text class="car" text-anchor="middle" y="${cs * 0.3}" style="font-size:${cs}px">${t1}</text></g>` : '';
+  $('#fio-g').innerHTML = s + fios + folha(x0, meio, ow, oh, -2, '#f6eedd', 2, car) + rot;
   const dep = v.filter((c) => c.ano > 2018), usa = dep.some((c) => c.tipo === 'usa'), sem = dep.some((c) => c.tipo === 'semtexto');
   let t;
   if (!ret) t = L('Até aqui, o artigo vale. ', 'So far, the paper stands. ') + (v.length ? L(...POR_EXTENSO[v.length]) + L(', e não há nada para revisar.', ', and there is nothing to review.') : L('Ninguém o citou ainda.', 'Nobody has cited it yet.'));
